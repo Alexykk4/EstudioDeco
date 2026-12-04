@@ -211,6 +211,16 @@ class PagosTienda(DineroBase):
         self.assertEqual(r["tarjeta_esperado"], 0)
         self.assertEqual(db.obtener_balance_actual()["en_caja"], 100 - 3048 - 30)
 
+    def test_gasto_de_efectivo_guardado_no_descuadra_el_corte(self):
+        db.registrar_venta(self.uid, 'Efectivo', [self.item()])
+        db.registrar_gasto(self.uid, None, 'Renta', 8000, 'Guardado')
+        r = db.obtener_resumen_dia()
+        self.assertEqual(r["efectivo_esperado"], 100)
+        self.assertEqual(r["tarjeta_esperado"], 0)
+        bal = db.obtener_balance_actual()
+        self.assertEqual(bal["en_caja"], 100 - 8000)
+        self.assertEqual(bal["en_banco"], 0)
+
     def test_pago_a_tienda_es_atomico(self):
         ini, fin = self.semana()
         # Usuario inexistente: el gasto falla por llave foránea; el pago no debe quedar guardado.

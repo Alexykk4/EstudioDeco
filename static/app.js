@@ -1524,7 +1524,7 @@
       const gastoTiendas = tiendas.filter(t => t.nombre === 'Estudio Deco' || t.nombre === 'Estación 304');
       const opts = gastoTiendas.map(t => `<option value="${t.id}">${t.nombre}</option>`).join('');
       showModal(`<div class="modal-simple"><div class="modal-title">💸 Registrar Gasto</div><div class="modal-sub">Salida de dinero</div>
-    <div class="field"><label>Origen de los fondos</label><select id="gO" class="input"><option value="Caja">Caja Fuerte / Efectivo</option><option value="Banco">Cuenta de Banco / Transferencia</option></select></div>
+    <div class="field"><label>Origen de los fondos</label><select id="gO" class="input"><option value="Caja">Caja del turno (cajón)</option><option value="Guardado">Efectivo guardado (apartado de la semana)</option><option value="Banco">Cuenta de Banco / Transferencia</option></select></div>
     <div class="field"><label>Tienda</label><select id="gT" class="input">${opts}</select></div>
     <div class="field"><label>Concepto</label><input id="gC" class="input" placeholder="Ej: Compra de leche"></div>
     <div class="field"><label>Monto</label><input type="number" id="gM" class="input" placeholder="0.00" step="0.01"></div>
@@ -3655,7 +3655,7 @@
             <!-- Nuevo Gasto -->
             <div style="background:var(--red-light);border-radius:var(--radius-sm);padding:14px;display:flex;flex-direction:column;gap:8px;">
               <div style="font-size:13px;font-weight:700;color:var(--red);">💸 Nuevo Gasto</div>
-              <select id="mv_gOrigen" class="input" style="padding:7px 10px;"><option value="Caja">Caja / Efectivo</option><option value="Banco">Banco / Transferencia</option></select>
+              <select id="mv_gOrigen" class="input" style="padding:7px 10px;"><option value="Caja">Caja del turno (cajón)</option><option value="Guardado">Efectivo guardado (apartado)</option><option value="Banco">Banco / Transferencia</option></select>
               <select id="mv_gTienda" class="input" style="padding:7px 10px;">${gasOpts}</select>
               <input id="mv_gConcepto" class="input" placeholder="Concepto" style="padding:7px 10px;">
               <input id="mv_gMonto" type="number" class="input" placeholder="Monto" step="0.01" style="padding:7px 10px;">

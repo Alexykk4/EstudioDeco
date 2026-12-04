@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException, Header
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
+from typing import Literal
 from pathlib import Path
 import uvicorn, hashlib, hmac, os
 
@@ -124,7 +125,7 @@ class GastoReq(BaseModel):
     tienda_id: int | None = None
     concepto: str
     monto: float = Field(ge=0.0)
-    origen: str = "Caja"
+    origen: Literal["Caja", "Banco", "Guardado"] = "Caja"
 class CorteReq(BaseModel):
     usuario_id: int
     # Neto del turno (contado menos fondo): puede ser negativo por gastos de caja.
